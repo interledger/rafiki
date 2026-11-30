@@ -503,8 +503,8 @@ importers:
         specifier: ^2.5.2
         version: 2.5.2
       tigerbeetle-node:
-        specifier: 0.16.29
-        version: 0.16.29
+        specifier: 0.18.0
+        version: 0.18.0
       token-introspection:
         specifier: workspace:*
         version: link:../token-introspection
@@ -12791,9 +12791,9 @@ packages:
   through@2.3.8:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
 
-  tigerbeetle-node@0.16.29:
-    resolution: {integrity: sha512-HeMT49CK2r7sxon/3/VXfGNKvmmT3XTm7W0ySH4WA14JjTGy91NpOZjuPTEr2Z+S/PT0GzRVyCLhpdQD7Qdc8w==}
-    engines: {node: '>=14.0.0'}
+  tigerbeetle-node@0.18.0:
+    resolution: {integrity: sha512-AnXzEsRGDHFoXb7jAUiRaD1ALRFQFWI1Lz9E+pAvyo9e3YK1J/aVcYPiVSxXf7KKoYKxkv5zjSRx61lrLMJpGA==}
+    engines: {node: '>=18.0.0'}
 
   tildify@2.0.0:
     resolution: {integrity: sha512-Cc+OraorugtXNfs50hU9KS369rFXCfgGLpfCfvlc+Ud5u6VWmUQsOAa9HbTvheQdYnrdJqqv1e5oIqXppMYnSw==}
@@ -28324,7 +28324,7 @@ snapshots:
 
   through@2.3.8: {}
 
-  tigerbeetle-node@0.16.29: {}
+  tigerbeetle-node@0.18.0: {}
 
   tildify@2.0.0: {}
 
