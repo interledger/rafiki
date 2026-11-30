@@ -19,7 +19,7 @@ Si un servidor SPSP devuelve una respuesta, significa que la URL es un Payment p
 ```http title="Ejemplo de respuesta"
 {
  "destination_account":"example.0.cloudnine.ind.alice.cdfa5e16-e759",
- "shared_secret":"7h0s7EpQDqcgzqmX-mwrNHFHinPvJq8Jw",
+ "shared_secret":"7h0s7EpQDqcgzqmX-mwrNHFHinPvJq8Jw"
 }
 ```
 
@@ -41,14 +41,14 @@ curl --request GET \
 
 Una respuesta válida significa que la URL es un wallet address.
 
-```http title="Ejemplo de respuesta"
+```http title="Ejemplo de respuesta" wrap
 {
   "id": "https://wallet.example.com/alice",
   "publicName": "Alice",
   "assetCode": "USD",
   "assetScale": 2,
   "authServer": "https://auth.wallet.example.com/123e4567-e89b-12d3-a456-426614174000",
-  "resourceServer": "https://wallet.example.com/123e4567-e89b-12d3-a456-426614174000",
+  "resourceServer": "https://wallet.example.com/123e4567-e89b-12d3-a456-426614174000"
 }
 ```
 
