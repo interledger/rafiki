@@ -1536,6 +1536,24 @@ export async function revertGrantSpentAmounts(
     return
   }
 
+  const reservedDebitAmount = latestPaymentSpentAmounts.paymentDebitAmountValue
+  const reservedReceiveAmount =
+    latestPaymentSpentAmounts.paymentReceiveAmountValue
+
+  // A failed payment may have sent part of its amount before it failed.
+  // That money is gone, so it stays counted against the grant. Only the
+  // unsent part is given back. A cancelled payment never sent anything.
+  // This runs before the grant totals are read below, so there is no
+  // extra wait between reading them and inserting the new record.
+  const { sentDebitAmount, sentReceiveAmount } = await getSentBeforeRevert(
+    deps,
+    payment,
+    reservedDebitAmount,
+    reservedReceiveAmount
+  )
+  const releasedDebitAmount = reservedDebitAmount - sentDebitAmount
+  const releasedReceiveAmount = reservedReceiveAmount - sentReceiveAmount
+
   const records = await getRemainingGrantSpentAmounts(
     deps,
     payment.grantId,
@@ -1557,22 +1575,6 @@ export async function revertGrantSpentAmounts(
   }
 
   const { latestGrantSpentAmounts, latestIntervalSpentAmounts } = records
-
-  const reservedDebitAmount = latestPaymentSpentAmounts.paymentDebitAmountValue
-  const reservedReceiveAmount =
-    latestPaymentSpentAmounts.paymentReceiveAmountValue
-
-  // A failed payment may have sent part of its amount before it failed.
-  // That money is gone, so it stays counted against the grant. Only the
-  // unsent part is given back. A cancelled payment never sent anything.
-  const { sentDebitAmount, sentReceiveAmount } = await getSentBeforeRevert(
-    deps,
-    payment,
-    reservedDebitAmount,
-    reservedReceiveAmount
-  )
-  const releasedDebitAmount = reservedDebitAmount - sentDebitAmount
-  const releasedReceiveAmount = reservedReceiveAmount - sentReceiveAmount
 
   const grantTotalDebitDiff =
     latestGrantSpentAmounts.grantTotalDebitAmountValue - releasedDebitAmount
