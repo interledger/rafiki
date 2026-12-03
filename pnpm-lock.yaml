@@ -105,8 +105,8 @@ importers:
         specifier: ^6.2.6
         version: 6.2.6
       prettier:
-        specifier: ^3.2.5
-        version: 3.2.5
+        specifier: ^3.10.2
+        version: 3.10.2
       typescript:
         specifier: ^5.4.3
         version: 5.4.3
@@ -734,11 +734,11 @@ importers:
         specifier: ^17.14.0
         version: 17.14.0
       prettier:
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.10.2
+        version: 3.10.2
       prettier-plugin-astro:
         specifier: 1.1.2
-        version: 1.1.2(prettier@3.10.1)
+        version: 1.1.2(prettier@3.10.2)
       spectaql:
         specifier: ^3.0.9
         version: 3.0.9
@@ -11531,13 +11531,8 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
-    engines: {node: '>=14'}
-    hasBin: true
-
-  prettier@3.2.5:
-    resolution: {integrity: sha512-3/GWa9aOC0YeD7LUfvOG2NiDyhOWRvt1k+rcKhOuYnMY24iiCphgneUfJDyFXd6rZCAnuLBv6UeAULtrhT/F4A==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -26510,18 +26505,16 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-astro@1.1.2(prettier@3.10.1):
+  prettier-plugin-astro@1.1.2(prettier@3.10.2):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@prettier/parse-srcset': 3.1.0
-      prettier: 3.10.1
+      prettier: 3.10.2
       sass-formatter: 0.8.0
 
   prettier@2.8.8: {}
 
-  prettier@3.10.1: {}
-
-  prettier@3.2.5: {}
+  prettier@3.10.2: {}
 
   pretty-bytes@5.6.0: {}
 
