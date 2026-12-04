@@ -11,7 +11,7 @@ overrides:
   '@apollo/server': ^5.5.1
   '@vanilla-extract/integration': ^8.0.10
   '@grpc/grpc-js@>=1.0.0': ^1.14.6
-  '@graphql-tools/utils@<12.0.1': ^12.0.1
+  '@graphql-tools/utils@<12.0.1': ^13.2.3
   '@opentelemetry/propagator-jaeger': ^2.10.0
   '@remix-run/router': '>=1.23.2'
   axios: 1.20.0
@@ -3260,6 +3260,12 @@ packages:
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
 
+  '@graphql-tools/utils@13.2.3':
+    resolution: {integrity: sha512-QVM62avswur/KjQufsP2XMHw0JxIP60HK0vYOt9XMNzmhyO+QCwuutolivh5LE847blodInrfpIiwkVE4/tigw==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
   '@graphql-tools/wrap@10.0.28':
     resolution: {integrity: sha512-QkoQTybeBfji2Na67jgdJNDKKgLgH2cAMfxCDTbNpzksah0u/b4LD5RebZTXZ8FAsbFUMRbDGh7aL1Th+dbffg==}
     engines: {node: '>=18.0.0'}
@@ -6379,6 +6385,10 @@ packages:
 
   '@whatwg-node/promise-helpers@2.0.0':
     resolution: {integrity: sha512-/i9CS0Z96o+cPwaYoAyVxAThDiUX1wV3tDmNWPJbn+vtdR+JftuCDg1NGCXBrzIYVDGkJ8uT6ctwmrBOUzOpKQ==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/promise-helpers@2.0.2':
+    resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
     engines: {node: '>=22.15.0'}
 
   '@wry/caches@1.0.1':
@@ -12941,6 +12951,9 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
   tsscmp@1.0.6:
     resolution: {integrity: sha512-LxhtAkPDTkVCMQjt2h6eBVY28KCjikZqZfMcC15YBeNjkgUpdCfBu5HoiOTDu86v6smE8yOjyEktJ8hlbANHQA==}
     engines: {node: '>=0.6.x'}
@@ -15661,7 +15674,7 @@ snapshots:
       '@graphql-tools/load': 8.1.21(graphql@16.11.0)
       '@graphql-tools/prisma-loader': 8.0.1(@types/node@24.11.0)(graphql@16.11.0)
       '@graphql-tools/url-loader': 8.0.24(@types/node@24.11.0)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@whatwg-node/fetch': 0.10.3
       chalk: 4.1.2
       cosmiconfig: 8.1.3
@@ -15706,7 +15719,7 @@ snapshots:
       '@graphql-codegen/typescript-operations': 4.4.1(graphql@16.11.0)
       '@graphql-codegen/visitor-plugin-common': 5.6.1(graphql@16.11.0)
       '@graphql-tools/documents': 1.0.0(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.6.2
@@ -15715,7 +15728,7 @@ snapshots:
     dependencies:
       '@graphql-codegen/plugin-helpers': 5.1.0(graphql@16.11.0)
       '@graphql-tools/schema': 10.1.5(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.6.2
 
@@ -15723,7 +15736,7 @@ snapshots:
     dependencies:
       '@graphql-codegen/plugin-helpers': 5.1.0(graphql@16.11.0)
       '@graphql-codegen/visitor-plugin-common': 5.6.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       auto-bind: 4.0.0
       graphql: 16.11.0
       tslib: 2.6.2
@@ -15737,7 +15750,7 @@ snapshots:
 
   '@graphql-codegen/plugin-helpers@5.0.3(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       change-case-all: 1.0.15
       common-tags: 1.8.2
       graphql: 16.11.0
@@ -15747,7 +15760,7 @@ snapshots:
 
   '@graphql-codegen/plugin-helpers@5.1.0(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       change-case-all: 1.0.15
       common-tags: 1.8.2
       graphql: 16.11.0
@@ -15758,7 +15771,7 @@ snapshots:
   '@graphql-codegen/schema-ast@4.0.2(graphql@16.11.0)':
     dependencies:
       '@graphql-codegen/plugin-helpers': 5.1.0(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.6.2
 
@@ -15785,7 +15798,7 @@ snapshots:
       '@graphql-codegen/plugin-helpers': 5.1.0(graphql@16.11.0)
       '@graphql-codegen/typescript': 4.1.3(graphql@16.11.0)
       '@graphql-codegen/visitor-plugin-common': 5.6.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       auto-bind: 4.0.0
       graphql: 16.11.0
       tslib: 2.6.2
@@ -15804,7 +15817,7 @@ snapshots:
       '@graphql-codegen/plugin-helpers': 5.0.3(graphql@16.11.0)
       '@graphql-tools/optimize': 2.0.0(graphql@16.11.0)
       '@graphql-tools/relay-operation-optimizer': 7.0.0(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       auto-bind: 4.0.0
       change-case-all: 1.0.15
       dependency-graph: 0.11.0
@@ -15818,7 +15831,7 @@ snapshots:
       '@graphql-codegen/plugin-helpers': 5.1.0(graphql@16.11.0)
       '@graphql-tools/optimize': 2.0.0(graphql@16.11.0)
       '@graphql-tools/relay-operation-optimizer': 7.0.0(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       auto-bind: 4.0.0
       change-case-all: 1.0.15
       dependency-graph: 0.11.0
@@ -15829,14 +15842,14 @@ snapshots:
 
   '@graphql-hive/gateway-abort-signal-any@0.0.3(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
   '@graphql-tools/apollo-engine-loader@8.0.0(graphql@16.11.0)':
     dependencies:
       '@ardatan/sync-fetch': 0.0.1
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@whatwg-node/fetch': 0.9.8
       graphql: 16.11.0
       tslib: 2.8.1
@@ -15845,7 +15858,7 @@ snapshots:
 
   '@graphql-tools/batch-execute@8.5.1(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       dataloader: 2.1.0
       graphql: 16.11.0
       tslib: 2.8.1
@@ -15853,7 +15866,7 @@ snapshots:
 
   '@graphql-tools/batch-execute@9.0.11(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       dataloader: 2.2.3
       graphql: 16.11.0
       tslib: 2.8.1
@@ -15861,7 +15874,7 @@ snapshots:
   '@graphql-tools/code-file-loader@8.0.1(@babel/core@7.29.7)(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/graphql-tag-pluck': 8.0.1(@babel/core@7.29.7)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       globby: 11.1.0
       graphql: 16.11.0
       tslib: 2.8.1
@@ -15875,7 +15888,7 @@ snapshots:
       '@graphql-tools/batch-execute': 9.0.11(graphql@16.11.0)
       '@graphql-tools/executor': 1.3.12(graphql@16.11.0)
       '@graphql-tools/schema': 10.1.5(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@repeaterjs/repeater': 3.0.6
       dataloader: 2.2.3
       dset: 3.1.4
@@ -15886,7 +15899,7 @@ snapshots:
     dependencies:
       '@graphql-tools/batch-execute': 8.5.1(graphql@16.11.0)
       '@graphql-tools/schema': 8.5.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       dataloader: 2.1.0
       graphql: 16.11.0
       tslib: 2.4.1
@@ -15901,13 +15914,13 @@ snapshots:
   '@graphql-tools/executor-common@0.0.1(graphql@16.11.0)':
     dependencies:
       '@envelop/core': 5.2.3
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
 
   '@graphql-tools/executor-graphql-ws@1.3.7(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/executor-common': 0.0.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@whatwg-node/disposablestack': 0.0.5
       graphql: 16.11.0
       graphql-ws: 5.14.0(graphql@16.11.0)
@@ -15922,7 +15935,7 @@ snapshots:
     dependencies:
       '@graphql-hive/gateway-abort-signal-any': 0.0.3(graphql@16.11.0)
       '@graphql-tools/executor-common': 0.0.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@repeaterjs/repeater': 3.0.6
       '@whatwg-node/disposablestack': 0.0.5
       '@whatwg-node/fetch': 0.10.3
@@ -15936,7 +15949,7 @@ snapshots:
 
   '@graphql-tools/executor-legacy-ws@1.1.10(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@types/ws': 8.5.3
       graphql: 16.11.0
       isomorphic-ws: 5.0.0(ws@8.21.3)
@@ -15948,7 +15961,7 @@ snapshots:
 
   '@graphql-tools/executor@1.3.12(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.11.0)
       '@repeaterjs/repeater': 3.0.6
       '@whatwg-node/disposablestack': 0.0.5
@@ -15959,7 +15972,7 @@ snapshots:
   '@graphql-tools/git-loader@8.0.1(@babel/core@7.29.7)(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/graphql-tag-pluck': 8.0.1(@babel/core@7.29.7)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       is-glob: 4.0.3
       micromatch: 4.0.8
@@ -15974,7 +15987,7 @@ snapshots:
       '@ardatan/sync-fetch': 0.0.1
       '@graphql-tools/executor-http': 1.2.5(@types/node@24.11.0)(graphql@16.11.0)
       '@graphql-tools/graphql-tag-pluck': 8.0.1(@babel/core@7.29.7)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@whatwg-node/fetch': 0.9.8
       graphql: 16.11.0
       tslib: 2.8.1
@@ -16009,7 +16022,7 @@ snapshots:
       '@babel/plugin-syntax-import-assertions': 7.26.0(@babel/core@7.29.7)
       '@babel/traverse': 7.27.4
       '@babel/types': 7.29.8
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
     transitivePeerDependencies:
@@ -16032,7 +16045,7 @@ snapshots:
 
   '@graphql-tools/json-file-loader@8.0.11(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       globby: 11.1.0
       graphql: 16.11.0
       tslib: 2.8.1
@@ -16076,19 +16089,19 @@ snapshots:
 
   '@graphql-tools/merge@8.3.1(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
   '@graphql-tools/merge@8.4.2(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
   '@graphql-tools/merge@9.0.17(graphql@16.11.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
@@ -16106,7 +16119,7 @@ snapshots:
   '@graphql-tools/prisma-loader@8.0.1(@types/node@24.11.0)(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/url-loader': 8.0.24(@types/node@24.11.0)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@types/js-yaml': 4.0.9
       '@types/json-stable-stringify': 1.0.34
       '@whatwg-node/fetch': 0.9.8
@@ -16134,7 +16147,7 @@ snapshots:
   '@graphql-tools/relay-operation-optimizer@7.0.0(graphql@16.11.0)':
     dependencies:
       '@ardatan/relay-compiler': 13.0.2(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
@@ -16155,7 +16168,7 @@ snapshots:
   '@graphql-tools/schema@8.5.1(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/merge': 8.3.1(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
       value-or-promise: 1.0.11
@@ -16165,7 +16178,7 @@ snapshots:
       '@graphql-tools/executor-graphql-ws': 1.3.7(graphql@16.11.0)
       '@graphql-tools/executor-http': 1.2.5(@types/node@24.11.0)(graphql@16.11.0)
       '@graphql-tools/executor-legacy-ws': 1.1.10(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       '@graphql-tools/wrap': 10.0.28(graphql@16.11.0)
       '@types/ws': 8.5.3
       '@whatwg-node/fetch': 0.10.3
@@ -16195,11 +16208,18 @@ snapshots:
       graphql: 16.11.0
       tslib: 2.8.1
 
+  '@graphql-tools/utils@13.2.3(graphql@16.11.0)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.2.0(graphql@16.11.0)
+      '@whatwg-node/promise-helpers': 2.0.2
+      graphql: 16.11.0
+      tslib: 2.8.1
+
   '@graphql-tools/wrap@10.0.28(graphql@16.11.0)':
     dependencies:
       '@graphql-tools/delegate': 10.2.10(graphql@16.11.0)
       '@graphql-tools/schema': 10.1.5(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       graphql: 16.11.0
       tslib: 2.8.1
 
@@ -18395,8 +18415,8 @@ snapshots:
       '@typescript-eslint/parser': 5.60.1(eslint@8.57.1)(typescript@5.9.3)
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.7
-      eslint-import-resolver-typescript: 3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5)(eslint@8.57.1)
-      eslint-plugin-import: 2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1)
+      eslint-import-resolver-typescript: 3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-plugin-import: 2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
       eslint-plugin-jest: 26.9.0(@typescript-eslint/eslint-plugin@5.60.1(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(jest@29.7.0(@types/node@24.11.0)(ts-node@10.9.2(@swc/core@1.11.29)(@types/node@24.11.0)(typescript@5.4.3)))(typescript@5.9.3)
       eslint-plugin-jest-dom: 4.0.3(eslint@8.57.1)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@8.57.1)
@@ -19815,6 +19835,10 @@ snapshots:
   '@whatwg-node/promise-helpers@2.0.0':
     dependencies:
       tslib: 2.8.1
+
+  '@whatwg-node/promise-helpers@2.0.2':
+    dependencies:
+      tslib: 2.9.1
 
   '@wry/caches@1.0.1':
     dependencies:
@@ -21839,13 +21863,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5)(eslint@8.57.1):
+  eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       enhanced-resolve: 5.18.0
       eslint: 8.57.1
-      eslint-module-utils: 2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1)
-      eslint-plugin-import: 2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1)
+      eslint-module-utils: 2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-plugin-import: 2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
       get-tsconfig: 4.5.0
       globby: 13.1.3
       is-core-module: 2.13.0
@@ -21857,14 +21881,14 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-module-utils@2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1):
+  eslint-module-utils@2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
       '@typescript-eslint/parser': 5.60.1(eslint@8.57.1)(typescript@5.9.3)
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.7
-      eslint-import-resolver-typescript: 3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5)(eslint@8.57.1)
+      eslint-import-resolver-typescript: 3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -21895,7 +21919,7 @@ snapshots:
       eslint-utils: 2.1.0
       regexpp: 3.2.0
 
-  eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1):
+  eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1):
     dependencies:
       array-includes: 3.1.8
       array.prototype.flat: 1.3.1
@@ -21904,7 +21928,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.7
-      eslint-module-utils: 2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5)(eslint@8.57.1)
+      eslint-module-utils: 2.7.4(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-import-resolver-typescript@3.5.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint-import-resolver-node@0.3.7)(eslint-plugin-import@2.27.5(@typescript-eslint/parser@5.60.1(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
       has: 1.0.3
       is-core-module: 2.13.0
       is-glob: 4.0.3
@@ -22788,7 +22812,7 @@ snapshots:
       '@graphql-tools/load': 8.1.21(graphql@16.11.0)
       '@graphql-tools/merge': 9.0.17(graphql@16.11.0)
       '@graphql-tools/url-loader': 8.0.24(@types/node@24.11.0)(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       cosmiconfig: 8.1.3
       graphql: 16.11.0
       jiti: 2.4.2
@@ -27762,7 +27786,7 @@ snapshots:
       '@graphql-tools/load-files': 6.6.1(graphql@16.11.0)
       '@graphql-tools/merge': 8.4.2(graphql@16.11.0)
       '@graphql-tools/schema': 10.1.5(graphql@16.11.0)
-      '@graphql-tools/utils': 12.1.0(graphql@16.11.0)
+      '@graphql-tools/utils': 13.2.3(graphql@16.11.0)
       cheerio: 1.0.0-rc.12
       coffeescript: 2.7.0
       commander: 10.0.1
@@ -28485,6 +28509,8 @@ snapshots:
   tslib@2.6.2: {}
 
   tslib@2.8.1: {}
+
+  tslib@2.9.1: {}
 
   tsscmp@1.0.6: {}
 
