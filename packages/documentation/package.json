@@ -28,7 +28,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.0.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
@@ -38,6 +38,6 @@
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "spectaql": "^3.0.9",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
