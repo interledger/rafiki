@@ -717,6 +717,65 @@ describe('Lifecycle', (): void => {
             intervalEnd: interval.end.toJSDate()
           })
         })
+
+        test('Failed payment should keep the amount it already sent in its interval', async (): Promise<void> => {
+          jest.setSystemTime(new Date('2025-01-02T00:00:00Z'))
+          const grant = {
+            id: uuid(),
+            limits: {
+              debitAmount: {
+                value: 100n,
+                assetCode: asset.code,
+                assetScale: asset.scale
+              },
+              interval: 'R/2025-01-01T00:00:00Z/P1M'
+            }
+          }
+          const paymentAmount = 100n
+          const sentAmount = 60n
+
+          // Sends 60 of 100, then fails with a non-retryable error
+          const payment = await createAndFundGrantPayment(
+            paymentAmount,
+            grant,
+            mockPayPartialErrorFactory({
+              debit: sentAmount,
+              receive: sentAmount
+            })
+          )
+
+          jest.advanceTimersByTime(500)
+          const processedPaymentId = await outgoingPaymentService.processNext()
+          expect(processedPaymentId).toBe(payment.id)
+
+          const interval = getInterval(grant.limits.interval, new Date())
+          assert(interval)
+          assert(interval.start)
+          assert(interval.end)
+          const latestSpentAmounts =
+            await OutgoingPaymentGrantSpentAmounts.query(knex)
+              .where({ grantId: grant.id })
+              .orderBy('createdAt', 'desc')
+              .first()
+          assert(latestSpentAmounts)
+
+          // The sent part stays counted in the interval, as in the grant total
+          expect(latestSpentAmounts).toMatchObject({
+            outgoingPaymentId: payment.id,
+            paymentDebitAmountValue: sentAmount,
+            intervalDebitAmountValue: sentAmount,
+            grantTotalDebitAmountValue: sentAmount,
+            paymentReceiveAmountValue: sentAmount,
+            intervalReceiveAmountValue: sentAmount,
+            grantTotalReceiveAmountValue: sentAmount,
+            paymentState: OutgoingPaymentState.Failed,
+            intervalStart: interval.start.toJSDate(),
+            intervalEnd: interval.end.toJSDate()
+          })
+
+          // 60 already left in this interval, so another full payment is over the limit
+          await expectInsufficientGrant(paymentAmount, grant)
+        })
       })
       describe('Successive Payment', (): void => {
         test('Successful full payment should not change grant spent amounts', async (): Promise<void> => {
