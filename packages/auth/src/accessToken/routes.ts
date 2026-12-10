@@ -132,6 +132,7 @@ function grantToTokenInfo(grant?: Grant, access?: Access[]): TokenInfo {
   return {
     active: true,
     grant: grant.id,
+    tenant_id: grant.tenantId,
     access: access?.map(toOpenPaymentsAccess) ?? [],
     client
   }

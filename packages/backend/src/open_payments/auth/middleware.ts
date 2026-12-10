@@ -201,6 +201,10 @@ async function introspect(
     throw new OpenPaymentsServerRouteError(403, 'Inactive Token')
   }
 
+  if (tokenInfo.tenant_id !== ctx.params.tenantId) {
+    throw new OpenPaymentsServerRouteError(403, 'Inactive Token')
+  }
+
   if (tokenInfo.access.length === 0) {
     throw new OpenPaymentsServerRouteError(403, 'Insufficient Grant')
   }

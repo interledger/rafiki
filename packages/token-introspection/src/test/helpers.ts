@@ -26,6 +26,7 @@ export const mockOpenApiResponseValidators = () => ({
 export const mockTokenInfo = (overrides?: Partial<TokenInfo>): TokenInfo => ({
   active: true,
   grant: crypto.randomUUID(),
+  tenant_id: crypto.randomUUID(),
   client: { walletAddress: 'https://example.com/.well-known/pay' },
   access: [
     {

@@ -33,6 +33,8 @@ export type components = {
             /** @enum {boolean} */
             active: true;
             grant: string;
+            /** @description The tenant the grant was issued under. The RS must only accept the token for resources of this tenant. */
+            tenant_id: string;
             access: components["schemas"]["access"];
             /**
              * client

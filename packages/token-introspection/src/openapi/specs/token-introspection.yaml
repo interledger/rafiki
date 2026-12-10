@@ -40,6 +40,7 @@ paths:
                   value:
                     active: true
                     grant: 1ee48d97-8fa1-4ab4-b89d-95284b665517
+                    tenant_id: 8e1db008-ab2f-4f1d-8c44-593cf2e7a4b5
                     access:
                       - type: outgoing-payment
                         actions:
@@ -59,6 +60,7 @@ paths:
                   value:
                     active: true
                     grant: 1ee48d97-8fa1-4ab4-b89d-95284b665517
+                    tenant_id: 8e1db008-ab2f-4f1d-8c44-593cf2e7a4b5
                     access:
                       - type: outgoing-payment
                         actions:
@@ -114,6 +116,9 @@ components:
             - true
         grant:
           type: string
+        tenant_id:
+          type: string
+          description: The tenant the grant was issued under. The RS must only accept the token for resources of this tenant.
         access:
           $ref: '#/components/schemas/access'
         client:
@@ -154,6 +159,7 @@ components:
       required:
         - active
         - grant
+        - tenant_id
         - access
         - client
     json-web-key:
