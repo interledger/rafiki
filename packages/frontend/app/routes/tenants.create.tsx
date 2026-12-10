@@ -1,10 +1,5 @@
-import { json, type ActionFunctionArgs, redirect } from '@remix-run/node'
-import {
-  Form,
-  useActionData,
-  useLoaderData,
-  useNavigation
-} from '@remix-run/react'
+import { data, type ActionFunctionArgs, redirect } from 'react-router'
+import { Form, useActionData, useLoaderData, useNavigation } from 'react-router'
 import {
   Box,
   Button,
@@ -20,7 +15,7 @@ import { messageStorage, setMessageAndRedirect } from '~/lib/message.server'
 import { createTenantSchema } from '~/lib/validate.server'
 import type { ZodFieldErrors } from '~/shared/types'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import { TenantSettingKey } from '~/generated/graphql'
 
 export const meta: MetaFunction = () => [
@@ -73,7 +68,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const cookies = request.headers.get('cookie')
   await checkAuthAndRedirect(request.url, cookies)
   const me = await whoAmI(request)
-  return json({ me })
+  return data({ me })
 }
 
 export default function CreateTenantPage() {
@@ -308,7 +303,7 @@ export async function action({ request }: ActionFunctionArgs) {
   const result = createTenantSchema.safeParse(formData)
   if (!result.success) {
     errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const {
@@ -352,7 +347,7 @@ export async function action({ request }: ActionFunctionArgs) {
   })
   if (!response?.tenant) {
     errors.message = ['Could not create tenant. Please try again!']
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const session = await messageStorage.getSession(request.headers.get('cookie'))

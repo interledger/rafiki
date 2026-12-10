@@ -1,11 +1,7 @@
-import {
-  json,
-  type LoaderFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import { paginationSchema } from '~/lib/validate.server'
 import { getAssetWithFees } from '~/lib/api/asset.server'
-import { useLoaderData, useNavigate } from '@remix-run/react'
+import { useLoaderData, useNavigate } from 'react-router'
 import { Box, Button, Flex, Heading, Table, Text } from '@radix-ui/themes'
 import { Timestamp } from '~/components/Timestamp'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
@@ -18,7 +14,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
   const assetId = params.assetId
   if (!assetId) {
-    throw json(null, { status: 404, statusText: 'Asset not found.' })
+    throw data(null, { status: 404, statusText: 'Asset not found.' })
   }
   const url = new URL(request.url)
   const pagination = paginationSchema.safeParse(
@@ -26,7 +22,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   )
 
   if (!pagination.success) {
-    throw json(null, { status: 400, statusText: 'Invalid pagination.' })
+    throw data(null, { status: 400, statusText: 'Invalid pagination.' })
   }
 
   const asset = await getAssetWithFees(request, {
@@ -35,7 +31,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   })
 
   if (!asset) {
-    throw json(null, { status: 404, statusText: 'Asset not found.' })
+    throw data(null, { status: 404, statusText: 'Asset not found.' })
   }
 
   let previousPageUrl = '',
@@ -49,7 +45,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     nextPageUrl = `/assets/${assetId}/fee-history?after=${asset.fees.pageInfo.endCursor}`
   }
 
-  return json({ assetId, fees: asset.fees, previousPageUrl, nextPageUrl })
+  return data({ assetId, fees: asset.fees, previousPageUrl, nextPageUrl })
 }
 
 export default function AssetFeesPage() {

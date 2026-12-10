@@ -1,6 +1,6 @@
-import type { LoaderFunctionArgs, MetaFunction } from '@remix-run/node'
-import { json } from '@remix-run/node'
-import { Link, Outlet, useLoaderData } from '@remix-run/react'
+import type { LoaderFunctionArgs, MetaFunction } from 'react-router'
+import { data } from 'react-router'
+import { Link, Outlet, useLoaderData } from 'react-router'
 import { z } from 'zod'
 import { Badge, Timestamp } from '~/components'
 import { Box, Button, Card, Flex, Heading, Text } from '@radix-ui/themes'
@@ -30,7 +30,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
   const result = z.string().uuid().safeParse(outgoingPaymentId)
   if (!result.success) {
-    throw json(null, {
+    throw data(null, {
       status: 400,
       statusText: 'Outgoing payment ID is not valid.'
     })
@@ -39,10 +39,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
   const outgoingPayment = await getOutgoingPayment(request, { id: result.data })
 
   if (!outgoingPayment) {
-    throw json(null, { status: 400, statusText: 'Outgoing payment not found.' })
+    throw data(null, { status: 400, statusText: 'Outgoing payment not found.' })
   }
 
-  return json({ outgoingPayment })
+  return data({ outgoingPayment })
 }
 
 export default function ViewOutgoingPaymentPage() {

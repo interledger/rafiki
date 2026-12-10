@@ -58,7 +58,6 @@ COPY --from=prod-deps /home/rafiki/packages/frontend/node_modules ./packages/fro
 COPY --from=prod-deps /home/rafiki/packages/frontend/package.json ./packages/frontend/package.json
 
 COPY --from=builder /home/rafiki/packages/frontend/build ./packages/frontend/build
-COPY --from=builder /home/rafiki/packages/frontend/public ./packages/frontend/public
 
 USER root
 RUN chown -R :rafiki /home/rafiki/packages
@@ -67,4 +66,4 @@ RUN chmod -R 750 /home/rafiki/packages
 USER rafiki
 
 WORKDIR /home/rafiki/packages/frontend
-CMD ["sh", "./node_modules/.bin/remix-serve", "./build/index.js"]
+CMD ["sh", "./node_modules/.bin/react-router-serve", "./build/server/index.js"]

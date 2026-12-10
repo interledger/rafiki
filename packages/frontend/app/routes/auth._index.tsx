@@ -1,4 +1,4 @@
-import { Form } from '@remix-run/react'
+import { Form } from 'react-router'
 import { Button, Heading } from '@radix-ui/themes'
 import variables from '../lib/envConfig.server'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
@@ -6,7 +6,7 @@ import {
   redirectDocument,
   type LoaderFunctionArgs,
   type MetaFunction
-} from '@remix-run/node'
+} from 'react-router'
 
 export const meta: MetaFunction = () => [{ title: 'Welcome - Rafiki Admin' }]
 

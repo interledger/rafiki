@@ -40,7 +40,10 @@ generates:
       inputMaybeValue: T | undefined
       scalars:
         UInt8: number
-        UInt64: bigint
+        # Serialized as a string over the wire, so loaders see strings at runtime.
+        UInt64:
+          input: bigint
+          output: string
   ../mock-account-service-lib/src/generated/graphql.ts:
     plugins:
       - 'typescript'

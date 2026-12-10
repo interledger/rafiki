@@ -1,16 +1,7 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
-import {
-  json,
-  type ActionFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
-import {
-  Form,
-  useActionData,
-  useLoaderData,
-  useNavigation
-} from '@remix-run/react'
+import { data, type ActionFunctionArgs, type MetaFunction } from 'react-router'
+import { Form, useActionData, useLoaderData, useNavigation } from 'react-router'
 import {
   Box,
   Button,
@@ -32,7 +23,7 @@ import {
   removeTrailingAndLeadingSlash
 } from '~/shared/utils'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs } from '@remix-run/node'
+import { type LoaderFunctionArgs } from 'react-router'
 import type { listTenants } from '~/lib/api/tenant.server'
 import { whoAmI, loadTenants, getTenantInfo } from '~/lib/api/tenant.server'
 
@@ -257,7 +248,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const waPrefixSetting = findWASetting(tenant.settings)
     tenantWAPrefix = waPrefixSetting ?? getOpenPaymentsUrl()
   }
-  return json({ assets, tenants, tenantWAPrefix })
+  return data({ assets, tenants, tenantWAPrefix })
 }
 
 export default function CreateWalletAddressPage() {
@@ -399,7 +390,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!result.success) {
     errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const baseUrl = removeTrailingAndLeadingSlash(result.data.waPrefix)
@@ -415,7 +406,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!response?.walletAddress) {
     errors.message = ['Could not create wallet address. Please try again!']
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const session = await messageStorage.getSession(request.headers.get('cookie'))

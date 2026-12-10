@@ -1,6 +1,6 @@
 extends:
   - '../../.eslintrc.yml'
-  - '@remix-run/eslint-config/node'
+  - 'plugin:react-hooks/recommended'
   - 'plugin:react/recommended'
   - 'plugin:jsx-a11y/recommended'
 rules:

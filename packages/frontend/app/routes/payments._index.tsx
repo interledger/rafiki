@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import {
-  json,
+  data,
   type LoaderFunctionArgs,
   type ActionFunctionArgs,
   type MetaFunction,
   redirect
-} from '@remix-run/node'
+} from 'react-router'
 import {
   useLoaderData,
   useNavigate,
@@ -13,7 +13,7 @@ import {
   Form,
   useActionData,
   Link
-} from '@remix-run/react'
+} from 'react-router'
 import {
   Box,
   Button,
@@ -60,7 +60,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   )
 
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid result.' })
+    throw data(null, { status: 400, statusText: 'Invalid result.' })
   }
 
   const { type, walletAddressId, ...pagination } = result.data
@@ -79,7 +79,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       : {})
   })
 
-  return json({
+  return data({
     payments,
     type,
     walletAddressId: walletAddressId ?? null
@@ -396,7 +396,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!result.success) {
     errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const searchParams = new URLSearchParams()

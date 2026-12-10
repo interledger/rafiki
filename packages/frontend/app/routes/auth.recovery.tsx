@@ -1,13 +1,13 @@
 import {
-  json,
+  data,
   type LoaderFunctionArgs,
   type MetaFunction,
   redirectDocument
-} from '@remix-run/node'
+} from 'react-router'
 import { uuidSchema } from '~/lib/validate.server'
 import { isUiNodeInputAttributes } from '~/lib/kratos_ui'
 import type { UiContainer } from '@ory/client'
-import { useLoaderData } from '@remix-run/react'
+import { useLoaderData } from 'react-router'
 import { Button, Heading, Text, TextField } from '@radix-ui/themes'
 import { renderFieldError } from '../lib/form-errors'
 import variables from '../lib/envConfig.server'
@@ -36,7 +36,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       }
     )
     if (!response.ok) {
-      throw json(null, {
+      throw data(null, {
         status: 400,
         statusText: 'Could not fetch Kratos account recovery fields.'
       })

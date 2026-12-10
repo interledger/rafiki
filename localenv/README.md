@@ -9,12 +9,12 @@ The Local Playground, or `localenv` package, provides a suite of tools and packa
 
 ## Included packages
 
-| Package name                    | Services                                                                                         |
-| ------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `backend`                       | SPSP, Open Payments APIs, GraphQL Admin APIs, STREAM endpoint                                    |
-| `auth`                          | GNAP auth server                                                                                 |
-| `mock-account-servicing-entity` | Mocks an [account servicing entity](https://rafiki.dev/overview/overview/)                       |
-| `frontend`                      | Remix app to expose a UI for Rafiki admin management via interaction with the Backend Admin APIs |
+| Package name                    | Services                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `backend`                       | SPSP, Open Payments APIs, GraphQL Admin APIs, STREAM endpoint                                           |
+| `auth`                          | GNAP auth server                                                                                        |
+| `mock-account-servicing-entity` | Mocks an [account servicing entity](https://rafiki.dev/overview/overview/)                              |
+| `frontend`                      | React Router app to expose a UI for Rafiki admin management via interaction with the Backend Admin APIs |
 
 ## Dependencies
 

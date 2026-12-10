@@ -1,9 +1,5 @@
-import {
-  json,
-  type LoaderFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
-import { Link, useLoaderData, useNavigate } from '@remix-run/react'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
+import { Link, useLoaderData, useNavigate } from 'react-router'
 import { Box, Button, Flex, Heading, Table, Text } from '@radix-ui/themes'
 import { listPeers } from '~/lib/api/peer.server'
 import { paginationSchema } from '~/lib/validate.server'
@@ -21,7 +17,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   )
 
   if (!pagination.success) {
-    throw json(null, { status: 400, statusText: 'Invalid pagination.' })
+    throw data(null, { status: 400, statusText: 'Invalid pagination.' })
   }
 
   const peers = await listPeers(request, {
@@ -39,7 +35,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     nextPageUrl = `/peers?after=${peers.pageInfo.endCursor}`
   }
 
-  return json({ peers, previousPageUrl, nextPageUrl })
+  return data({ peers, previousPageUrl, nextPageUrl })
 }
 
 export default function PeersPage() {

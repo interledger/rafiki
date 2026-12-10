@@ -1,11 +1,6 @@
-import { json, type ActionFunctionArgs } from '@remix-run/node'
+import { data, type ActionFunctionArgs } from 'react-router'
 import { useState } from 'react'
-import {
-  Form,
-  useActionData,
-  useLoaderData,
-  useNavigation
-} from '@remix-run/react'
+import { Form, useActionData, useLoaderData, useNavigation } from 'react-router'
 import {
   Box,
   Button,
@@ -22,7 +17,7 @@ import { messageStorage, setMessageAndRedirect } from '~/lib/message.server'
 import { createAssetSchema } from '~/lib/validate.server'
 import type { ZodFieldErrors } from '~/shared/types'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import { whoAmI, loadTenants } from '~/lib/api/tenant.server'
 import { getSession } from '~/lib/session.server'
 
@@ -148,7 +143,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   if (isOperator) {
     tenants = await loadTenants(request)
   }
-  return json({ tenants, sessionTenantId })
+  return data({ tenants, sessionTenantId })
 }
 
 export default function CreateAssetPage() {
@@ -256,7 +251,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!result.success) {
     errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const response = await createAsset(request, {
@@ -268,7 +263,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!response?.asset) {
     errors.message = ['Could not create asset. Please try again!']
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const session = await messageStorage.getSession(request.headers.get('cookie'))

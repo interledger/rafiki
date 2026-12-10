@@ -1,12 +1,12 @@
-import { json, type ActionFunctionArgs } from '@remix-run/node'
-import { useLoaderData, useNavigate } from '@remix-run/react'
+import { data, type ActionFunctionArgs } from 'react-router'
+import { useLoaderData, useNavigate } from 'react-router'
 import { v4 } from 'uuid'
 import { LiquidityDialog } from '~/components/LiquidityDialog'
 import { getPeer, withdrawPeerLiquidity } from '~/lib/api/peer.server'
 import { messageStorage, setMessageAndRedirect } from '~/lib/message.server'
 import { amountSchema } from '~/lib/validate.server'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import { z } from 'zod'
 
 export const meta: MetaFunction = () => [
@@ -21,16 +21,16 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
   const result = z.string().uuid().safeParse(peerId)
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid peer ID.' })
+    throw data(null, { status: 400, statusText: 'Invalid peer ID.' })
   }
 
   const peer = await getPeer(request, { id: result.data })
 
   if (!peer) {
-    throw json(null, { status: 400, statusText: 'Peer not found.' })
+    throw data(null, { status: 400, statusText: 'Peer not found.' })
   }
 
-  return json({ asset: peer.asset })
+  return data({ asset: peer.asset })
 }
 
 export default function PeerWithdrawLiquidity() {

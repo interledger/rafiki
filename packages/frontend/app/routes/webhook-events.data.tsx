@@ -1,10 +1,10 @@
 import { Dialog, Transition } from '@headlessui/react'
-import { useLocation, useNavigate, useSearchParams } from '@remix-run/react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { Fragment, useEffect } from 'react'
 import { XIcon } from '~/components/icons'
 import { prettify } from '~/shared/utils'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 
 export const meta: MetaFunction = () => [
   { title: 'Webhook Event Data - Rafiki Admin' }

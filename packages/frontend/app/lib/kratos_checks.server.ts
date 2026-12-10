@@ -1,4 +1,4 @@
-import { redirect } from '@remix-run/node'
+import { redirect } from 'react-router'
 import axios from 'axios'
 import variables from './envConfig.server'
 

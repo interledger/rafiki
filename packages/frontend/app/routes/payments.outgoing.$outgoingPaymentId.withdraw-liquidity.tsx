@@ -1,12 +1,12 @@
-import { type ActionFunctionArgs } from '@remix-run/node'
-import { useNavigate, useOutletContext } from '@remix-run/react'
+import { type ActionFunctionArgs } from 'react-router'
+import { useNavigate, useOutletContext } from 'react-router'
 import { v4 } from 'uuid'
 import { LiquidityConfirmDialog } from '~/components/LiquidityConfirmDialog'
 import { createOutgoingPaymentWithdrawal } from '~/lib/api/payments.server'
 import { messageStorage, setMessageAndRedirect } from '~/lib/message.server'
 import type { LiquidityActionOutletContext } from './payments.outgoing.$outgoingPaymentId'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 
 export const meta: MetaFunction = () => [
   { title: 'Withdraw Outgoing Payment Liquidity - Rafiki Admin' }

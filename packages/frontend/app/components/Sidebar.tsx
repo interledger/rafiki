@@ -1,5 +1,5 @@
 import { Dialog, Transition } from '@headlessui/react'
-import { NavLink } from '@remix-run/react'
+import { NavLink } from 'react-router'
 import { cx } from 'class-variance-authority'
 import type { FC } from 'react'
 import { Fragment, useState } from 'react'

@@ -1,15 +1,10 @@
 import {
-  json,
+  data,
   type ActionFunctionArgs,
   type LoaderFunctionArgs,
   type MetaFunction
-} from '@remix-run/node'
-import {
-  Form,
-  useActionData,
-  useLoaderData,
-  useNavigation
-} from '@remix-run/react'
+} from 'react-router'
+import { Form, useActionData, useLoaderData, useNavigation } from 'react-router'
 import {
   Box,
   Button,
@@ -175,7 +170,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     tenants = await loadTenants(request)
   }
 
-  return json({ assets, tenants })
+  return data({ assets, tenants })
 }
 
 export default function CreatePeerPage() {
@@ -479,7 +474,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!result.success) {
     errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const response = await createPeer(request, {
@@ -506,7 +501,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!response?.peer) {
     errors.message = ['Could not create peer. Please try again!']
-    return json({ errors }, { status: 400 })
+    return data({ errors }, { status: 400 })
   }
 
   const session = await messageStorage.getSession(request.headers.get('cookie'))

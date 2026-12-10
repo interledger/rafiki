@@ -16,4 +16,4 @@ build
 .cache-loader
 .astro
 open-payments-specifications/**
-packages/documentation/**
+packages/documentation/**.react-router
