@@ -3,22 +3,22 @@
   "private": true,
   "sideEffects": false,
   "scripts": {
-    "delete-user": "node ./build/kratos/scripts/deleteUser.js",
-    "invite-user": "node ./build/kratos/scripts/userInvitation.js",
-    "build": "remix build && tsc ./kratos/scripts/*.ts --esModuleInterop --outDir ./build",
-    "dev": "tsc ./kratos/scripts/*.ts --esModuleInterop --outDir ./build && remix dev",
+    "delete-user": "node ./build/scripts/kratos/scripts/deleteUser.js",
+    "invite-user": "node ./build/scripts/kratos/scripts/userInvitation.js",
+    "build": "react-router build && pnpm build:kratos-scripts",
+    "dev": "pnpm build:kratos-scripts && react-router dev",
     "lint:fix": "eslint --fix app/",
     "lint:check": "eslint app/",
-    "start": "remix-serve ./build/index.js",
-    "typecheck": "tsc"
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "build:kratos-scripts": "tsc ./kratos/scripts/*.ts --esModuleInterop --module commonjs --outDir ./build/scripts && node -e \"require('fs').writeFileSync('build/scripts/package.json', '{\\\"type\\\":\\\"commonjs\\\"}\\n')\""
   },
   "dependencies": {
     "@apollo/client": "^3.14.1",
     "@headlessui/react": "^1.7.19",
     "@radix-ui/themes": "^3.2.1",
-    "@remix-run/node": "^2.17.5",
-    "@remix-run/react": "^2.17.5",
-    "@remix-run/serve": "^2.17.5",
+    "@react-router/node": "^7.18.7",
+    "@react-router/serve": "^7.18.7",
     "axios": "1.20.0",
     "class-variance-authority": "^0.7.1",
     "graphql": "^16.11.0",
@@ -29,14 +29,15 @@
     "qs": "^6.14.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-router": "^7.18.7",
     "uuid": "^9.0.1",
     "yaml": "^2.7.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@ory/client": "^1.9.0",
-    "@remix-run/dev": "^2.17.5",
-    "@remix-run/eslint-config": "^2.17.5",
+    "@react-router/dev": "^7.18.7",
+    "@react-router/fs-routes": "^7.18.7",
     "@tailwindcss/forms": "^0.5.10",
     "@types/node": "^24.0.0",
     "@types/qs": "^6.14.0",
@@ -47,11 +48,14 @@
     "eslint": "^8.57.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^4.6.2",
     "pino-pretty": "^11.0.0",
     "postcss": "^8.5.1",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.3.8"
   },
   "engines": {
     "node": "24"
-  }
+  },
+  "type": "module"
 }

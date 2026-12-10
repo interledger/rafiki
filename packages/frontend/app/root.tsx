@@ -1,9 +1,7 @@
-import type { MetaFunction } from '@remix-run/node'
-import { json, type LoaderFunctionArgs } from '@remix-run/node'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import {
   Links,
   Link,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -12,7 +10,7 @@ import {
   useLocation,
   useRouteError,
   isRouteErrorResponse
-} from '@remix-run/react'
+} from 'react-router'
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { Button, Heading, Theme } from '@radix-ui/themes'
@@ -21,8 +19,8 @@ import { XCircle } from './components/icons'
 import { Sidebar } from './components/Sidebar'
 import { Snackbar } from './components/Snackbar'
 import { messageStorage, type Message } from './lib/message.server'
-import tailwind from './styles/tailwind.css'
-import radixStyles from '@radix-ui/themes/styles.css'
+import tailwind from './styles/tailwind.css?url'
+import radixStyles from '@radix-ui/themes/styles.css?url'
 import { getOpenPaymentsUrl } from './shared/utils'
 import { PublicEnv, type PublicEnvironment } from './PublicEnv'
 import { isLoggedIn, checkAuthAndRedirect } from './lib/kratos_checks.server'
@@ -69,7 +67,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     !!apiCredSession.get('tenantId') && !!apiCredSession.get('apiSecret')
 
   if (!message) {
-    return json({
+    return data({
       message: null,
       publicEnv,
       logoutUrl,
@@ -79,7 +77,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     })
   }
 
-  return json(
+  return data(
     {
       message,
       publicEnv,
@@ -164,7 +162,6 @@ export default function App() {
         <ScrollRestoration />
         <PublicEnv env={publicEnv} />
         <Scripts />
-        <LiveReload />
       </body>
     </html>
   )
@@ -192,7 +189,6 @@ export function ErrorBoundary() {
           </div>
           <ScrollRestoration />
           <Scripts />
-          <LiveReload />
         </body>
       </html>
     )

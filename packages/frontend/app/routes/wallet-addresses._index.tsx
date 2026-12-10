@@ -1,9 +1,5 @@
-import {
-  json,
-  type LoaderFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
-import { Link, useLoaderData, useNavigate } from '@remix-run/react'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
+import { Link, useLoaderData, useNavigate } from 'react-router'
 import {
   Badge,
   Box,
@@ -31,7 +27,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   )
 
   if (!pagination.success) {
-    throw json(null, { status: 400, statusText: 'Invalid pagination.' })
+    throw data(null, { status: 400, statusText: 'Invalid pagination.' })
   }
 
   const walletAddresses = await listWalletAddresses(request, {
@@ -49,7 +45,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     nextPageUrl = `/wallet-addresses?after=${walletAddresses.pageInfo.endCursor}`
   }
 
-  return json({ walletAddresses, previousPageUrl, nextPageUrl })
+  return data({ walletAddresses, previousPageUrl, nextPageUrl })
 }
 
 const statusColorMap: Record<string, 'green' | 'red' | 'gray'> = {

@@ -2,8 +2,8 @@ import {
   redirect,
   type LoaderFunctionArgs,
   type MetaFunction
-} from '@remix-run/node'
-import { Form } from '@remix-run/react'
+} from 'react-router'
+import { Form } from 'react-router'
 import { Button, Heading } from '@radix-ui/themes'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
 

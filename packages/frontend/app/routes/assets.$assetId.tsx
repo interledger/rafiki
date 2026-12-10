@@ -1,9 +1,9 @@
 import {
-  json,
+  data,
   type ActionFunctionArgs,
   type LoaderFunctionArgs,
   type MetaFunction
-} from '@remix-run/node'
+} from 'react-router'
 import {
   Form,
   Outlet,
@@ -13,7 +13,7 @@ import {
   useNavigation,
   useSubmit,
   Link
-} from '@remix-run/react'
+} from 'react-router'
 import {
   type ChangeEventHandler,
   type FormEvent,
@@ -122,16 +122,16 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
   const result = z.string().uuid().safeParse(assetId)
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid asset ID.' })
+    throw data(null, { status: 400, statusText: 'Invalid asset ID.' })
   }
 
   const asset = await getAssetInfo(request, { id: result.data })
 
   if (!asset) {
-    throw json(null, { status: 404, statusText: 'Asset not found.' })
+    throw data(null, { status: 404, statusText: 'Asset not found.' })
   }
 
-  return json({ asset })
+  return data({ asset })
 }
 
 export default function ViewAssetPage() {
@@ -422,7 +422,7 @@ export async function action({ request }: ActionFunctionArgs) {
       if (!result.success) {
         actionResponse.errors.general.fieldErrors =
           result.error.flatten().fieldErrors
-        return json({ ...actionResponse }, { status: 400 })
+        return data({ ...actionResponse }, { status: 400 })
       }
 
       const response = await updateAsset(request, {
@@ -436,7 +436,7 @@ export async function action({ request }: ActionFunctionArgs) {
         actionResponse.errors.general.message = [
           'Could not update asset. Please try again!'
         ]
-        return json({ ...actionResponse }, { status: 400 })
+        return data({ ...actionResponse }, { status: 400 })
       }
 
       break
@@ -446,7 +446,7 @@ export async function action({ request }: ActionFunctionArgs) {
       if (!result.success) {
         actionResponse.errors.sendingFee.fieldErrors =
           result.error.flatten().fieldErrors
-        return json({ ...actionResponse }, { status: 400 })
+        return data({ ...actionResponse }, { status: 400 })
       }
 
       const response = await setFee(request, {
@@ -462,7 +462,7 @@ export async function action({ request }: ActionFunctionArgs) {
         actionResponse.errors.sendingFee.message = [
           'Could not update asset sending fee. Please try again!'
         ]
-        return json({ ...actionResponse }, { status: 400 })
+        return data({ ...actionResponse }, { status: 400 })
       }
 
       break
@@ -502,7 +502,7 @@ export async function action({ request }: ActionFunctionArgs) {
       })
     }
     default:
-      throw json(null, { status: 400, statusText: 'Invalid intent.' })
+      throw data(null, { status: 400, statusText: 'Invalid intent.' })
   }
 
   return setMessageAndRedirect({

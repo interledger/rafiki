@@ -1,10 +1,6 @@
 // This page handles User-facing errors in the browser for Kratos
-import {
-  json,
-  type LoaderFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
-import { useLoaderData } from '@remix-run/react'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
+import { useLoaderData } from 'react-router'
 import { Heading } from '@radix-ui/themes'
 import variables from '../lib/envConfig.server'
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
@@ -29,7 +25,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       }
     )
     if (!response.ok) {
-      throw json(null, {
+      throw data(null, {
         status: 400,
         statusText: 'Could not fetch Kratos error fields.'
       })
@@ -38,7 +34,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     return { responseData }
   } else {
-    throw json(null, {
+    throw data(null, {
       status: 400,
       statusText: 'No Kratos error id found.'
     })

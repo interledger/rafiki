@@ -1,9 +1,9 @@
 import {
-  json,
+  data,
   type ActionFunctionArgs,
   type LoaderFunctionArgs,
   type MetaFunction
-} from '@remix-run/node'
+} from 'react-router'
 import {
   Form,
   Outlet,
@@ -11,7 +11,7 @@ import {
   useLoaderData,
   useNavigation,
   Link
-} from '@remix-run/react'
+} from 'react-router'
 import { z } from 'zod'
 import {
   Box,
@@ -101,16 +101,16 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
   const result = z.string().uuid().safeParse(walletAddressId)
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid wallet address ID.' })
+    throw data(null, { status: 400, statusText: 'Invalid wallet address ID.' })
   }
 
   const walletAddress = await getWalletAddress(request, { id: result.data })
 
   if (!walletAddress) {
-    throw json(null, { status: 404, statusText: 'Wallet address not found.' })
+    throw data(null, { status: 404, statusText: 'Wallet address not found.' })
   }
 
-  return json({ walletAddress })
+  return data({ walletAddress })
 }
 
 export default function ViewWalletAddressPage() {
@@ -346,7 +346,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (!result.success) {
     actionResponse.errors.fieldErrors = result.error.flatten().fieldErrors
-    return json({ ...actionResponse }, { status: 400 })
+    return data({ ...actionResponse }, { status: 400 })
   }
 
   const response = await updateWalletAddress(request, {
@@ -357,7 +357,7 @@ export async function action({ request }: ActionFunctionArgs) {
     actionResponse.errors.message = [
       'Could not update the wallet address. Please try again!'
     ]
-    return json({ ...actionResponse }, { status: 400 })
+    return data({ ...actionResponse }, { status: 400 })
   }
 
   const session = await messageStorage.getSession(request.headers.get('cookie'))

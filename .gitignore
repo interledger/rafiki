@@ -42,7 +42,8 @@ dist
 
 tmp
 
-# Remix
+# React Router
+.react-router
 .cache
 build
 **/public/build

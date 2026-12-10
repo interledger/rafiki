@@ -1,12 +1,12 @@
-import { json, type ActionFunctionArgs } from '@remix-run/node'
-import { useLoaderData, useNavigate } from '@remix-run/react'
+import { data, type ActionFunctionArgs } from 'react-router'
+import { useLoaderData, useNavigate } from 'react-router'
 import { v4 } from 'uuid'
 import { LiquidityDialog } from '~/components/LiquidityDialog'
 import { getAssetInfo, withdrawAssetLiquidity } from '~/lib/api/asset.server'
 import { messageStorage, setMessageAndRedirect } from '~/lib/message.server'
 import { amountSchema } from '~/lib/validate.server'
 import { checkAuthAndRedirect } from '~/lib/kratos_checks.server'
-import { type LoaderFunctionArgs, type MetaFunction } from '@remix-run/node'
+import { type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import { z } from 'zod'
 
 export const meta: MetaFunction = () => [
@@ -21,16 +21,16 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
   const result = z.string().uuid().safeParse(assetId)
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid asset ID.' })
+    throw data(null, { status: 400, statusText: 'Invalid asset ID.' })
   }
 
   const asset = await getAssetInfo(request, { id: result.data })
 
   if (!asset) {
-    throw json(null, { status: 404, statusText: 'Asset not found.' })
+    throw data(null, { status: 404, statusText: 'Asset not found.' })
   }
 
-  return json({ asset })
+  return data({ asset })
 }
 
 export default function AssetWithdrawLiquidity() {

@@ -1,14 +1,10 @@
-import {
-  json,
-  type LoaderFunctionArgs,
-  type MetaFunction
-} from '@remix-run/node'
+import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router'
 import {
   Outlet,
   useLoaderData,
   useNavigate,
   useSearchParams
-} from '@remix-run/react'
+} from 'react-router'
 import { Box, Button, Flex, Heading, Table, Text } from '@radix-ui/themes'
 import { PopoverFilter } from '~/components/Filters'
 import { Timestamp } from '~/components/Timestamp'
@@ -34,7 +30,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   )
 
   if (!result.success) {
-    throw json(null, { status: 400, statusText: 'Invalid result.' })
+    throw data(null, { status: 400, statusText: 'Invalid result.' })
   }
 
   const { type, ...pagination } = result.data
@@ -60,7 +56,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     nextPageUrl = `/webhook-events?${nextPageSearchParams.toString()}`
   }
 
-  return json({ webhooks, previousPageUrl, nextPageUrl, type })
+  return data({ webhooks, previousPageUrl, nextPageUrl, type })
 }
 
 export default function WebhookEventsPage() {

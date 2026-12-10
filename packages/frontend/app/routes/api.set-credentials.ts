@@ -1,5 +1,4 @@
-import type { TypedResponse } from '@remix-run/node'
-import { json, redirect, type ActionFunction } from '@remix-run/node'
+import { redirect, type ActionFunction } from 'react-router'
 import { getSession, commitSession, destroySession } from '~/lib/session.server'
 
 interface ActionErrorResponse {
@@ -9,7 +8,7 @@ interface ActionErrorResponse {
 
 export const action: ActionFunction = async ({
   request
-}): Promise<Response | TypedResponse<ActionErrorResponse>> => {
+}): Promise<Response | ActionErrorResponse> => {
   try {
     const formData = await request.formData()
     const intent = formData.get('intent')
@@ -31,10 +30,10 @@ export const action: ActionFunction = async ({
         const apiSecret = formData.get('apiSecret') as string
 
         if (!tenantId || !apiSecret) {
-          return json<ActionErrorResponse>({
+          return {
             status: 400,
             statusText: 'Missing tenantId or apiSecret'
-          })
+          } satisfies ActionErrorResponse
         }
 
         const session = await getSession(request.headers.get('Cookie'))
@@ -50,9 +49,9 @@ export const action: ActionFunction = async ({
     }
   } catch (error) {
     console.error('Error in action:', error)
-    return json<ActionErrorResponse>({
+    return {
       status: 500,
       statusText: 'An unexpected error occurred.'
-    })
+    } satisfies ActionErrorResponse
   }
 }

@@ -1,7 +1,6 @@
 import { checkAuthAndRedirect } from '../lib/kratos_checks.server'
-import type { TypedResponse } from '@remix-run/node'
-import { json, type LoaderFunctionArgs } from '@remix-run/node'
-import { useLoaderData } from '@remix-run/react'
+import { type LoaderFunctionArgs } from 'react-router'
+import { useLoaderData } from 'react-router'
 import { Card, Heading, Text } from '@radix-ui/themes'
 import { ApiCredentialsForm } from '~/components/ApiCredentialsForm'
 import { getSession } from '~/lib/session.server'
@@ -18,7 +17,7 @@ interface LoaderData {
 
 export const loader = async ({
   request
-}: LoaderFunctionArgs): Promise<TypedResponse<LoaderData>> => {
+}: LoaderFunctionArgs): Promise<LoaderData> => {
   const cookies = request.headers.get('cookie')
   await checkAuthAndRedirect(request.url, cookies)
 
@@ -29,7 +28,7 @@ export const loader = async ({
   const defaultTenantId = url.searchParams.get('tenantId') ?? ''
   const defaultApiSecret = url.searchParams.get('apiSecret') ?? ''
 
-  return json({ hasCredentials, defaultTenantId, defaultApiSecret })
+  return { hasCredentials, defaultTenantId, defaultApiSecret }
 }
 
 interface LoaderData {

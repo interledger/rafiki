@@ -1,5 +1,5 @@
-import { type Session, type SessionData, redirect } from '@remix-run/node'
-import { createCookieSessionStorage } from '@remix-run/node'
+import { type Session, type SessionData, redirect } from 'react-router'
+import { createCookieSessionStorage } from 'react-router'
 import { parseBool } from '~/shared/utils'
 
 const ONE_MINUTE_IN_S = 60
