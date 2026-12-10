@@ -3213,6 +3213,7 @@ describe('OutgoingPaymentService', (): void => {
           knex
         )
           .where({ grantId: grant.id })
+          .orderBy('createdAt', 'desc')
           .first()
         assert(latestSpentAmounts)
 
@@ -3288,6 +3289,92 @@ describe('OutgoingPaymentService', (): void => {
               value: 0n,
               assetCode: payment.receiveAmount.assetCode,
               assetScale: payment.receiveAmount.assetScale
+            }
+          })
+        } finally {
+          jest.useRealTimers()
+        }
+      })
+
+      test('returns current interval amounts when the newest record is from an older interval', async (): Promise<void> => {
+        jest.useFakeTimers()
+
+        try {
+          const startDate = new Date('2024-01-15T00:00:00Z')
+          jest.setSystemTime(startDate)
+
+          // monthly repeating interval
+          const monthlyInterval = `R/${startDate.toISOString()}/P1M`
+          grant.limits = {
+            debitAmount: debitAmountOptions,
+            interval: monthlyInterval
+          }
+
+          // payment in the first interval, still waiting to be funded
+          const firstPayment = await createOutgoingPayment(deps, {
+            tenantId,
+            walletAddressId,
+            client,
+            receiver: `${Config.openPaymentsUrl}/incoming-payments/${uuid()}`,
+            debitAmount: {
+              value: BigInt(100),
+              assetCode: asset.code,
+              assetScale: asset.scale
+            },
+            grant,
+            validDestination: false,
+            method: 'ilp'
+          })
+
+          // payment in the second interval
+          jest.setSystemTime(new Date('2024-02-20T00:00:00Z'))
+          const secondPayment = await createOutgoingPayment(deps, {
+            tenantId,
+            walletAddressId,
+            client,
+            receiver: `${Config.openPaymentsUrl}/incoming-payments/${uuid()}`,
+            debitAmount: {
+              value: BigInt(150),
+              assetCode: asset.code,
+              assetScale: asset.scale
+            },
+            grant,
+            validDestination: false,
+            method: 'ilp'
+          })
+
+          // cancelling the first payment adds a record for the first interval,
+          // which is now the newest record of the grant
+          jest.advanceTimersByTime(500)
+          const cancelledPayment = await outgoingPaymentService.cancel({
+            tenantId,
+            id: firstPayment.id
+          })
+          assert.ok(cancelledPayment instanceof OutgoingPayment)
+
+          const latestSpentAmounts =
+            await OutgoingPaymentGrantSpentAmounts.query(knex)
+              .where({ grantId: grant.id })
+              .orderBy('createdAt', 'desc')
+              .first()
+          assert(latestSpentAmounts)
+          expect(latestSpentAmounts.outgoingPaymentId).toBe(firstPayment.id)
+
+          const result = await outgoingPaymentService.getGrantSpentAmounts({
+            grantId: grant.id,
+            limits: grant.limits
+          })
+
+          expect(result).toEqual({
+            spentDebitAmount: {
+              value: secondPayment.debitAmount.value,
+              assetCode: asset.code,
+              assetScale: asset.scale
+            },
+            spentReceiveAmount: {
+              value: secondPayment.receiveAmount.value,
+              assetCode: secondPayment.receiveAmount.assetCode,
+              assetScale: secondPayment.receiveAmount.assetScale
             }
           })
         } finally {

@@ -20,7 +20,7 @@ import { createQuote } from '../../../tests/quote'
 import { AccountingService, Transaction } from '../../../accounting/service'
 import { OutgoingPaymentService } from './service'
 import assert from 'assert'
-import { isOutgoingPaymentError } from './errors'
+import { isOutgoingPaymentError, OutgoingPaymentError } from './errors'
 import { PaymentMethodHandlerService } from '../../../payment-method/handler/service'
 import { IncomingPayment } from '../incoming/model'
 import { PaymentMethodHandlerError } from '../../../payment-method/handler/errors'
@@ -167,6 +167,54 @@ describe('Lifecycle', (): void => {
           retryable
         })
       })
+  }
+
+  function mockPayPartialErrorFactory(partial: {
+    debit: bigint
+    receive: bigint
+  }) {
+    return (
+      accountingService: AccountingService,
+      receiverWalletAddressId: string,
+      payment: OutgoingPayment
+    ) =>
+      jest.fn(async () => {
+        await mockPayPartialFactory(partial)(
+          accountingService,
+          receiverWalletAddressId,
+          payment
+        )()
+        throw new PaymentMethodHandlerError('Simulated failure', {
+          description: 'Payment failed',
+          retryable: false
+        })
+      })
+  }
+
+  async function expectInsufficientGrant(
+    debitAmountValue: bigint,
+    grant: Grant
+  ) {
+    const quote = await createQuote(deps, {
+      tenantId,
+      walletAddressId,
+      receiver,
+      debitAmount: {
+        value: debitAmountValue,
+        assetCode: asset.code,
+        assetScale: asset.scale
+      },
+      method: 'ilp',
+      exchangeRate: 1
+    })
+    await expect(
+      outgoingPaymentService.create({
+        tenantId,
+        walletAddressId,
+        quoteId: quote.id,
+        grant
+      })
+    ).resolves.toBe(OutgoingPaymentError.InsufficientGrant)
   }
 
   describe('Grant Spent Amounts', (): void => {
@@ -362,6 +410,61 @@ describe('Lifecycle', (): void => {
         ).where({ outgoingPaymentId: payment.id })
 
         expect(allSpentAmounts.length).toBe(1)
+      })
+
+      test('Failed payment should keep the amount it already sent', async (): Promise<void> => {
+        const grant = {
+          id: uuid(),
+          limits: {
+            debitAmount: {
+              value: 100n,
+              assetCode: asset.code,
+              assetScale: asset.scale
+            }
+          }
+        }
+        const paymentAmount = 100n
+        const sentAmount = 60n
+
+        // Sends 60 of 100, then fails with a non-retryable error
+        const payment = await createAndFundGrantPayment(
+          paymentAmount,
+          grant,
+          mockPayPartialErrorFactory({ debit: sentAmount, receive: sentAmount })
+        )
+
+        jest.advanceTimersByTime(500)
+        const processedPaymentId = await outgoingPaymentService.processNext()
+        expect(processedPaymentId).toBe(payment.id)
+
+        const failedPayment = await outgoingPaymentService.get({
+          id: payment.id
+        })
+        expect(failedPayment?.state).toBe(OutgoingPaymentState.Failed)
+        expect(failedPayment?.sentAmount.value).toBe(sentAmount)
+
+        const latestSpentAmounts = await OutgoingPaymentGrantSpentAmounts.query(
+          knex
+        )
+          .where({ grantId: grant.id })
+          .orderBy('createdAt', 'desc')
+          .first()
+        assert(latestSpentAmounts)
+
+        // Only the unsent part is given back to the grant
+        expect(latestSpentAmounts).toMatchObject({
+          outgoingPaymentId: payment.id,
+          paymentDebitAmountValue: sentAmount,
+          grantTotalDebitAmountValue: sentAmount,
+          paymentReceiveAmountValue: sentAmount,
+          grantTotalReceiveAmountValue: sentAmount,
+          paymentState: OutgoingPaymentState.Failed,
+          intervalStart: null,
+          intervalEnd: null
+        })
+
+        // 60 already left, so another full payment is over the limit
+        await expectInsufficientGrant(paymentAmount, grant)
       })
     })
     describe('Inter-Interval', (): void => {
@@ -613,6 +716,65 @@ describe('Lifecycle', (): void => {
             intervalStart: interval.start.toJSDate(),
             intervalEnd: interval.end.toJSDate()
           })
+        })
+
+        test('Failed payment should keep the amount it already sent in its interval', async (): Promise<void> => {
+          jest.setSystemTime(new Date('2025-01-02T00:00:00Z'))
+          const grant = {
+            id: uuid(),
+            limits: {
+              debitAmount: {
+                value: 100n,
+                assetCode: asset.code,
+                assetScale: asset.scale
+              },
+              interval: 'R/2025-01-01T00:00:00Z/P1M'
+            }
+          }
+          const paymentAmount = 100n
+          const sentAmount = 60n
+
+          // Sends 60 of 100, then fails with a non-retryable error
+          const payment = await createAndFundGrantPayment(
+            paymentAmount,
+            grant,
+            mockPayPartialErrorFactory({
+              debit: sentAmount,
+              receive: sentAmount
+            })
+          )
+
+          jest.advanceTimersByTime(500)
+          const processedPaymentId = await outgoingPaymentService.processNext()
+          expect(processedPaymentId).toBe(payment.id)
+
+          const interval = getInterval(grant.limits.interval, new Date())
+          assert(interval)
+          assert(interval.start)
+          assert(interval.end)
+          const latestSpentAmounts =
+            await OutgoingPaymentGrantSpentAmounts.query(knex)
+              .where({ grantId: grant.id })
+              .orderBy('createdAt', 'desc')
+              .first()
+          assert(latestSpentAmounts)
+
+          // The sent part stays counted in the interval, as in the grant total
+          expect(latestSpentAmounts).toMatchObject({
+            outgoingPaymentId: payment.id,
+            paymentDebitAmountValue: sentAmount,
+            intervalDebitAmountValue: sentAmount,
+            grantTotalDebitAmountValue: sentAmount,
+            paymentReceiveAmountValue: sentAmount,
+            intervalReceiveAmountValue: sentAmount,
+            grantTotalReceiveAmountValue: sentAmount,
+            paymentState: OutgoingPaymentState.Failed,
+            intervalStart: interval.start.toJSDate(),
+            intervalEnd: interval.end.toJSDate()
+          })
+
+          // 60 already left in this interval, so another full payment is over the limit
+          await expectInsufficientGrant(paymentAmount, grant)
         })
       })
       describe('Successive Payment', (): void => {
@@ -2134,6 +2296,14 @@ describe('Lifecycle', (): void => {
                 intervalStart: firstInterval.start.toJSDate(),
                 intervalEnd: firstInterval.end.toJSDate()
               })
+
+              // Payment 3 still counts in interval 2, even though the newest
+              // record now belongs to interval 1
+              jest.advanceTimersByTime(500)
+              await expectInsufficientGrant(
+                grant.limits.debitAmount.value - thirdPaymentAmount + 1n,
+                grant
+              )
             }
           )
         )
@@ -2318,6 +2488,14 @@ describe('Lifecycle', (): void => {
                 intervalStart: firstInterval.start.toJSDate(),
                 intervalEnd: firstInterval.end.toJSDate()
               })
+
+              // Payment 3 still counts in interval 2, even though the newest
+              // record now belongs to interval 1
+              jest.advanceTimersByTime(500)
+              await expectInsufficientGrant(
+                grant.limits.debitAmount.value - thirdPaymentAmount + 1n,
+                grant
+              )
             }
           )
         )

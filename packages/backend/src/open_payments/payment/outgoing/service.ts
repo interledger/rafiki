@@ -856,29 +856,24 @@ async function validateGrantAndAddSpentAmountsToPayment(
     outgoingPaymentGrantSpentAmounts.intervalReceiveAmountValue =
       legacyAmounts.intervalReceiveAmountValue
   } else {
-    // detect if we need to restart interval sum at 0 or continue from last
-    const isInIntervalAndFirstPayment = hasInterval
-      ? !latestSpentAmounts ||
-        (latestSpentAmounts.intervalEnd &&
-          paymentLimits.paymentInterval?.start &&
-          latestSpentAmounts.intervalEnd <=
-            paymentLimits.paymentInterval.start.toJSDate())
-      : false
-
     outgoingPaymentGrantSpentAmounts.grantTotalDebitAmountValue =
       latestSpentAmounts?.grantTotalDebitAmountValue ?? 0n
     outgoingPaymentGrantSpentAmounts.grantTotalReceiveAmountValue =
       latestSpentAmounts?.grantTotalReceiveAmountValue ?? 0n
 
     if (hasInterval) {
+      // The newest record can belong to an older interval: a payment from that
+      // interval may have settled or failed after this interval started. So
+      // read the newest record for this payment's own interval instead.
+      const latestIntervalSpentAmounts = await getLatestIntervalSpentAmounts(
+        trx,
+        grant.id,
+        paymentLimits.paymentInterval
+      )
       outgoingPaymentGrantSpentAmounts.intervalDebitAmountValue =
-        isInIntervalAndFirstPayment
-          ? 0n
-          : latestSpentAmounts?.intervalDebitAmountValue ?? 0n
+        latestIntervalSpentAmounts?.intervalDebitAmountValue ?? 0n
       outgoingPaymentGrantSpentAmounts.intervalReceiveAmountValue =
-        isInIntervalAndFirstPayment
-          ? 0n
-          : latestSpentAmounts?.intervalReceiveAmountValue ?? 0n
+        latestIntervalSpentAmounts?.intervalReceiveAmountValue ?? 0n
     }
   }
 
@@ -922,6 +917,23 @@ async function validateGrantAndAddSpentAmountsToPayment(
   await outgoingPaymentGrantSpentAmounts.$query(trx).insert()
 
   return true
+}
+
+/**
+ * Gets the newest spent amounts record of a grant for the given interval.
+ */
+async function getLatestIntervalSpentAmounts(
+  knex: TransactionOrKnex,
+  grantId: string,
+  interval?: Interval
+): Promise<OutgoingPaymentGrantSpentAmounts | undefined> {
+  if (!interval?.start || !interval?.end) return undefined
+  return OutgoingPaymentGrantSpentAmounts.query(knex)
+    .where('grantId', grantId)
+    .where('intervalStart', interval.start.toJSDate())
+    .where('intervalEnd', interval.end.toJSDate())
+    .orderBy('createdAt', 'desc')
+    .first()
 }
 
 function setGrantSpentAmounts(
@@ -1347,34 +1359,26 @@ async function getGrantSpentAmounts(
       }
     }
 
-    // Check if record matches current interval
-    if (latestRecord.intervalStart && latestRecord.intervalEnd) {
-      const recordInterval = Interval.fromDateTimes(
-        DateTime.fromJSDate(latestRecord.intervalStart),
-        DateTime.fromJSDate(latestRecord.intervalEnd)
-      )
-      if (recordInterval.equals(currentInterval)) {
-        return {
-          spentDebitAmount: {
-            value: latestRecord.intervalDebitAmountValue ?? BigInt(0),
-            assetCode: latestRecord.debitAmountCode,
-            assetScale: latestRecord.debitAmountScale
-          },
-          spentReceiveAmount: {
-            value: latestRecord.intervalReceiveAmountValue ?? BigInt(0),
-            assetCode: latestRecord.receiveAmountCode,
-            assetScale: latestRecord.receiveAmountScale
-          }
+    // The newest record can belong to an older interval, so look up the
+    // newest record for the current interval.
+    const intervalRecord = await getLatestIntervalSpentAmounts(
+      deps.knex,
+      grantId,
+      currentInterval
+    )
+    if (intervalRecord) {
+      return {
+        spentDebitAmount: {
+          value: intervalRecord.intervalDebitAmountValue ?? BigInt(0),
+          assetCode: intervalRecord.debitAmountCode,
+          assetScale: intervalRecord.debitAmountScale
+        },
+        spentReceiveAmount: {
+          value: intervalRecord.intervalReceiveAmountValue ?? BigInt(0),
+          assetCode: intervalRecord.receiveAmountCode,
+          assetScale: intervalRecord.receiveAmountScale
         }
       }
-    } else {
-      deps.logger.warn(
-        {
-          intervalStart: latestRecord.intervalStart,
-          intervalEnd: latestRecord.intervalEnd
-        },
-        'Grant spent amount interval missing start or end'
-      )
     }
 
     // New interval - return zeros
@@ -1481,6 +1485,29 @@ function parseIntervalSafely(
 }
 
 /**
+ * Gets how much of a payment's reserved amounts was sent before it failed.
+ * The receive amount is estimated in proportion to the debit amount sent, the
+ * same way the legacy spent amounts calculation does it.
+ */
+async function getSentBeforeRevert(
+  deps: ServiceDependencies,
+  payment: OutgoingPayment,
+  reservedDebitAmount: bigint,
+  reservedReceiveAmount: bigint
+): Promise<{ sentDebitAmount: bigint; sentReceiveAmount: bigint }> {
+  if (payment.state !== OutgoingPaymentState.Failed || !reservedDebitAmount) {
+    return { sentDebitAmount: 0n, sentReceiveAmount: 0n }
+  }
+  const totalSent =
+    (await deps.accountingService.getTotalSent(payment.id)) ?? 0n
+  const sentDebitAmount =
+    totalSent > reservedDebitAmount ? reservedDebitAmount : totalSent
+  const sentReceiveAmount =
+    (reservedReceiveAmount * sentDebitAmount) / reservedDebitAmount
+  return { sentDebitAmount, sentReceiveAmount }
+}
+
+/**
  * Reverts the grant spent amounts when a payment fails.
  * Inserts a spent amount record with the reserved amounts adjusted out.
  */
@@ -1509,6 +1536,24 @@ export async function revertGrantSpentAmounts(
     return
   }
 
+  const reservedDebitAmount = latestPaymentSpentAmounts.paymentDebitAmountValue
+  const reservedReceiveAmount =
+    latestPaymentSpentAmounts.paymentReceiveAmountValue
+
+  // A failed payment may have sent part of its amount before it failed.
+  // That money is gone, so it stays counted against the grant. Only the
+  // unsent part is given back. A cancelled payment never sent anything.
+  // This runs before the grant totals are read below, so there is no
+  // extra wait between reading them and inserting the new record.
+  const { sentDebitAmount, sentReceiveAmount } = await getSentBeforeRevert(
+    deps,
+    payment,
+    reservedDebitAmount,
+    reservedReceiveAmount
+  )
+  const releasedDebitAmount = reservedDebitAmount - sentDebitAmount
+  const releasedReceiveAmount = reservedReceiveAmount - sentReceiveAmount
+
   const records = await getRemainingGrantSpentAmounts(
     deps,
     payment.grantId,
@@ -1531,17 +1576,13 @@ export async function revertGrantSpentAmounts(
 
   const { latestGrantSpentAmounts, latestIntervalSpentAmounts } = records
 
-  const reservedDebitAmount = latestPaymentSpentAmounts.paymentDebitAmountValue
-  const reservedReceiveAmount =
-    latestPaymentSpentAmounts.paymentReceiveAmountValue
-
   const grantTotalDebitDiff =
-    latestGrantSpentAmounts.grantTotalDebitAmountValue - reservedDebitAmount
+    latestGrantSpentAmounts.grantTotalDebitAmountValue - releasedDebitAmount
   const newGrantTotalDebitAmountValue =
     grantTotalDebitDiff < 0n ? 0n : grantTotalDebitDiff
 
   const grantTotalReceiveDiff =
-    latestGrantSpentAmounts.grantTotalReceiveAmountValue - reservedReceiveAmount
+    latestGrantSpentAmounts.grantTotalReceiveAmountValue - releasedReceiveAmount
   const newGrantTotalReceiveAmountValue =
     grantTotalReceiveDiff < 0n ? 0n : grantTotalReceiveDiff
 
@@ -1551,20 +1592,20 @@ export async function revertGrantSpentAmounts(
   } = calculateIntervalAmounts(
     latestPaymentSpentAmounts,
     latestIntervalSpentAmounts,
-    reservedDebitAmount,
-    reservedReceiveAmount
+    releasedDebitAmount,
+    releasedReceiveAmount
   )
 
   await OutgoingPaymentGrantSpentAmounts.query(deps.knex).insert({
     id: uuid(),
     grantId: latestPaymentSpentAmounts.grantId,
     outgoingPaymentId: payment.id,
-    paymentDebitAmountValue: BigInt(0),
+    paymentDebitAmountValue: sentDebitAmount,
     debitAmountScale: latestPaymentSpentAmounts.debitAmountScale,
     debitAmountCode: latestPaymentSpentAmounts.debitAmountCode,
     intervalDebitAmountValue: newIntervalDebitAmountValue,
     grantTotalDebitAmountValue: newGrantTotalDebitAmountValue,
-    paymentReceiveAmountValue: BigInt(0),
+    paymentReceiveAmountValue: sentReceiveAmount,
     receiveAmountScale: latestPaymentSpentAmounts.receiveAmountScale,
     receiveAmountCode: latestPaymentSpentAmounts.receiveAmountCode,
     intervalReceiveAmountValue: newIntervalReceiveAmountValue,
