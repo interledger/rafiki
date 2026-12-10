@@ -4,6 +4,7 @@ extends:
   - 'plugin:react/recommended'
   - 'plugin:jsx-a11y/recommended'
 rules:
+  'react-hooks/exhaustive-deps': 'off'
   'react/jsx-uses-react': 'off'
   'react/react-in-jsx-scope': 'off'
   '@typescript-eslint/quotes': ['warn', 'single', { avoidEscape: true, allowTemplateLiterals: true }]
