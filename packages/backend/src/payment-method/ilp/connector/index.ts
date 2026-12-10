@@ -58,6 +58,8 @@ export async function createConnectorService({
   telemetry,
   tenantSettingService
 }: ServiceDependencies): Promise<Rafiki> {
+  const { ilpMaxHoldWindowMs } = config
+
   return createApp(
     {
       logger: logger.child({
@@ -87,7 +89,7 @@ export async function createConnectorService({
       createIldcpMiddleware(ilpAddress),
 
       // Local pay
-      createBalanceMiddleware(),
+      createBalanceMiddleware({ ilpMaxHoldWindowMs }),
 
       // Partial payment decision (publishes webhook + polls) should happen
       // after `createBalanceMiddleware` so we don't start decision flow before checking liquidity
@@ -96,7 +98,9 @@ export async function createConnectorService({
       // Outgoing Rules
       createStreamController(),
       createOutgoingThroughputMiddleware(),
-      createOutgoingReduceExpiryMiddleware({}),
+      createOutgoingReduceExpiryMiddleware({
+        maxHoldWindow: ilpMaxHoldWindowMs
+      }),
       createOutgoingExpireMiddleware(),
       createOutgoingValidateFulfillmentMiddleware(),
 

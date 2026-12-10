@@ -113,6 +113,9 @@ export const Config = {
   ),
   ilpAddress: envString('ILP_ADDRESS'),
   ilpConnectorUrl: envString('ILP_CONNECTOR_URL'),
+  // Max time (ms) the ILP connector holds funds while waiting for a packet's
+  // outcome: caps the outgoing packet expiry and sizes the ledger hold.
+  ilpMaxHoldWindowMs: envInt('ILP_MAX_HOLD_WINDOW_MS', 30_000),
   instanceName: envString('INSTANCE_NAME'),
   streamSecret: Buffer.from(process.env.STREAM_SECRET || '', 'base64'),
   useTigerBeetle: envBool('USE_TIGERBEETLE', true),

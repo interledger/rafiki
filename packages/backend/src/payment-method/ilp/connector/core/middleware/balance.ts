@@ -7,9 +7,24 @@ import {
 import { Transaction, TransferType } from '../../../../../accounting/service'
 import { Config as AppConfig } from '../../../../../config/app'
 import { isConvertError } from '../../../../../rates/service'
-const { CannotReceiveError, InsufficientLiquidityError } = Errors
+const {
+  CannotReceiveError,
+  InsufficientLiquidityError,
+  InternalError,
+  TransferTimedOutError
+} = Errors
 
-export function createBalanceMiddleware(): ILPMiddleware {
+export interface BalanceMiddlewareOptions {
+  /**
+   * The maximum time window (in milliseconds) that the connector is willing to
+   * place funds on hold while waiting for the outcome of a transaction.
+   */
+  ilpMaxHoldWindowMs: number
+}
+
+export function createBalanceMiddleware({
+  ilpMaxHoldWindowMs
+}: BalanceMiddlewareOptions): ILPMiddleware {
   return async (
     {
       request,
@@ -82,7 +97,10 @@ export function createBalanceMiddleware(): ILPMiddleware {
         sourceAmount,
         destinationAmount,
         transferType: TransferType.TRANSFER,
-        timeout: AppConfig.tigerBeetleTwoPhaseTimeout
+        timeout: getPendingTransferTimeoutSeconds(
+          request.prepare.expiresAt,
+          ilpMaxHoldWindowMs
+        )
       }
       const trxOrError =
         await services.accounting.createTransfer(transferOptions)
@@ -122,11 +140,47 @@ export function createBalanceMiddleware(): ILPMiddleware {
 
       if (trx) {
         if (response.fulfill) {
-          await trx.post()
+          const postError = await trx.post()
+          if (isTransferError(postError)) {
+            logger.error(
+              { transferError: postError, amount, destinationAmount },
+              'Could not post pending transfer for fulfilled packet'
+            )
+            if (postError === TransferError.TransferExpired) {
+              throw new TransferTimedOutError(
+                'pending transfer expired before fulfill'
+              )
+            }
+            throw new InternalError(`could not post transfer: ${postError}`)
+          }
         } else {
-          await trx.void()
+          const voidError = await trx.void()
+          if (isTransferError(voidError)) {
+            logger.warn(
+              { transferError: voidError, amount, destinationAmount },
+              'Could not void pending transfer for rejected packet'
+            )
+          }
         }
       }
     }
   }
+}
+
+/**
+ * The pending transfer must outlive the packet: a fulfill can be accepted any
+ * time before the (outgoing) prepare expires, and posting after the hold has
+ * lapsed fails. Returns the hold in seconds: at least the configured two-phase
+ * timeout, and long enough to cover the packet's remaining lifetime (which the
+ * outgoing pipeline caps at ilpMaxHoldWindowMs).
+ */
+export function getPendingTransferTimeoutSeconds(
+  expiresAt: Date,
+  ilpMaxHoldWindowMs: number
+): number {
+  const holdMs = Math.min(expiresAt.getTime() - Date.now(), ilpMaxHoldWindowMs)
+  return Math.max(
+    AppConfig.tigerBeetleTwoPhaseTimeout,
+    Math.ceil(holdMs / 1000) + 1
+  )
 }
