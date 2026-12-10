@@ -168,6 +168,7 @@ describe('Access Token Routes', (): void => {
       expect(ctx.body).toEqual({
         active: true,
         grant: grant.id,
+        tenant_id: grant.tenantId,
         access: [],
         client: { walletAddress: CLIENT }
       })
@@ -232,6 +233,7 @@ describe('Access Token Routes', (): void => {
       expect(ctx.body).toEqual({
         active: true,
         grant: grant.id,
+        tenant_id: grant.tenantId,
         access: [
           {
             type: access.type,
@@ -276,6 +278,7 @@ describe('Access Token Routes', (): void => {
       expect(ctx.body).toEqual({
         active: true,
         grant: grant.id,
+        tenant_id: grant.tenantId,
         access: [
           {
             type: access.type,
@@ -324,6 +327,7 @@ describe('Access Token Routes', (): void => {
       expect(ctx.body).toEqual({
         active: true,
         grant: grant.id,
+        tenant_id: grant.tenantId,
         access: [
           {
             type: secondAccess.type,
@@ -368,7 +372,8 @@ describe('Access Token Routes', (): void => {
         active: true,
         access: [],
         client: { walletAddress: grant.client },
-        grant: grant.id
+        grant: grant.id,
+        tenant_id: grant.tenantId
       })
     })
 
@@ -449,6 +454,7 @@ describe('Access Token Routes', (): void => {
       expect(ctx.body).toEqual({
         active: true,
         grant: jwkGrant.id,
+        tenant_id: jwkGrant.tenantId,
         access: [
           {
             type: jwkAccess.type,

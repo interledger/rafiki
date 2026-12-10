@@ -43,6 +43,7 @@ type AppMiddleware = (
 
 const next: jest.MockedFunction<() => Promise<void>> = jest.fn()
 const token = 'OS9M2PMHKUR64TB8N6BW7OZB8CDFONP219RP1LT0'
+const TEST_TENANT_ID = 'test-tenant-id'
 
 type IntrospectionCallObject = {
   access_token: string
@@ -81,6 +82,7 @@ describe('Auth Middleware', (): void => {
           Authorization: `GNAP ${token}`
         }
       },
+      params: { tenantId: Config.operatorTenantId },
       walletAddress: await createWalletAddress(deps, {
         tenantId: Config.operatorTenantId
       })
@@ -115,6 +117,7 @@ describe('Auth Middleware', (): void => {
 
       jest.spyOn(tokenIntrospectionClient, 'introspect').mockResolvedValueOnce({
         active: true,
+        tenant_id: Config.operatorTenantId,
         access: [
           {
             type: AccessType.OutgoingPayment,
@@ -161,6 +164,7 @@ describe('Auth Middleware', (): void => {
           .spyOn(tokenIntrospectionClient, 'introspect')
           .mockResolvedValueOnce({
             active: true,
+            tenant_id: Config.operatorTenantId,
             access: [{ type: type, actions: [action] }],
             client
           } as TokenInfo)
@@ -295,6 +299,44 @@ describe('Auth Middleware', (): void => {
     expect(next).not.toHaveBeenCalled()
   })
 
+  test('rejects a token whose grant was issued under a different tenant', async (): Promise<void> => {
+    const introspectSpy = jest
+      .spyOn(tokenIntrospectionClient, 'introspect')
+      .mockResolvedValueOnce({
+        active: true,
+        grant: uuid(),
+        tenant_id: uuid(),
+        client: { walletAddress: faker.internet.url({ appendSlash: false }) },
+        access: [
+          {
+            type,
+            actions: [action],
+            identifier: ctx.walletAddressUrl
+          }
+        ]
+      })
+
+    await expect(middleware(ctx, next)).rejects.toMatchObject({
+      status: 403,
+      message: 'Inactive Token'
+    })
+    expect(introspectSpy).toHaveBeenCalledWith({
+      access_token: token,
+      access: [
+        {
+          type: type,
+          actions: [action],
+          identifier: ctx.walletAddressUrl
+        }
+      ]
+    })
+    expect(ctx.response.get('WWW-Authenticate')).toBe(
+      `GNAP as_uri=${Config.authServerGrantUrl}`
+    )
+    expect(ctx.client).toBeUndefined()
+    expect(next).not.toHaveBeenCalled()
+  })
+
   test.each`
     clientType         | client
     ${'walletAddress'} | ${{ walletAddress: faker.internet.url({ appendSlash: false }) }}
@@ -306,6 +348,7 @@ describe('Auth Middleware', (): void => {
         .spyOn(tokenIntrospectionClient, 'introspect')
         .mockResolvedValueOnce({
           active: true,
+          tenant_id: Config.operatorTenantId,
           grant: uuid(),
           client,
           access: []
@@ -340,6 +383,7 @@ describe('Auth Middleware', (): void => {
         .spyOn(tokenIntrospectionClient, 'introspect')
         .mockResolvedValueOnce({
           active: true,
+          tenant_id: Config.operatorTenantId,
           grant: uuid(),
           client,
           access: [
@@ -407,6 +451,7 @@ describe('Auth Middleware', (): void => {
           access?: ActiveTokenInfo['access']
         ): ActiveTokenInfo => ({
           active: true,
+          tenant_id: Config.operatorTenantId,
           grant: uuid(),
           client,
           access: access ?? [
@@ -954,6 +999,7 @@ describe('introspect', () => {
           authorization: 'GNAP test-token-123'
         }
       },
+      params: { tenantId: TEST_TENANT_ID },
       container: {
         use: jest.fn().mockImplementation((service: string) => {
           if (service === 'tokenIntrospectionClient') {
@@ -1092,6 +1138,7 @@ describe('introspect', () => {
       async ({ client }) => {
         const tokenInfoNoAccess: TokenInfo = {
           active: true,
+          tenant_id: TEST_TENANT_ID,
           grant: 'grant-123',
           client,
           access: []
@@ -1124,6 +1171,7 @@ describe('introspect', () => {
       async ({ client }) => {
         const tokenInfoMultipleAccess: TokenInfo = {
           active: true,
+          tenant_id: TEST_TENANT_ID,
           grant: 'grant-123',
           client,
           access: [
@@ -1169,6 +1217,7 @@ describe('introspect', () => {
       async ({ client }) => {
         const tokenInfo: TokenInfo = {
           active: true,
+          tenant_id: TEST_TENANT_ID,
           grant: 'grant-123',
           client,
           access: [
@@ -1229,6 +1278,7 @@ describe('createOutgoingPaymentGrantTokenIntrospectionMiddleware', () => {
           authorization: 'GNAP test-token-123'
         }
       },
+      params: { tenantId: TEST_TENANT_ID },
       container: {
         use: jest.fn().mockImplementation((service: string) => {
           if (service === 'tokenIntrospectionClient') {
@@ -1253,6 +1303,7 @@ describe('createOutgoingPaymentGrantTokenIntrospectionMiddleware', () => {
     it('should set grant on context with id and no limits when access has no limits using $clientType', async () => {
       const tokenInfo: TokenInfo = {
         active: true,
+        tenant_id: TEST_TENANT_ID,
         grant: 'grant-123',
         client,
         access: [
@@ -1289,6 +1340,7 @@ describe('createOutgoingPaymentGrantTokenIntrospectionMiddleware', () => {
       }
       const tokenInfo: TokenInfo = {
         active: true,
+        tenant_id: TEST_TENANT_ID,
         grant: 'grant-456',
         client,
         access: [
@@ -1384,6 +1436,7 @@ describe('createOutgoingPaymentGrantTokenIntrospectionMiddleware', () => {
       async ({ client }) => {
         const tokenInfoNoAccess: TokenInfo = {
           active: true,
+          tenant_id: TEST_TENANT_ID,
           grant: 'grant-123',
           client,
           access: []
@@ -1433,6 +1486,7 @@ describe('createOutgoingPaymentGrantTokenIntrospectionMiddleware', () => {
       async ({ client }) => {
         const tokenInfo: TokenInfo = {
           active: true,
+          tenant_id: TEST_TENANT_ID,
           grant: 'grant-123',
           client,
           access: [
