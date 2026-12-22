@@ -165,6 +165,32 @@ describe('Account Middleware', () => {
     )
   })
 
+  test('return an error when the destination incoming payment is cancelled', async () => {
+    const outgoingAccount = IncomingPaymentAccountFactory.build({
+      id: 'cancelledIncomingPayment',
+      state: 'CANCELLED'
+    })
+    await rafikiServices.accounting.create(outgoingAccount)
+    const middleware = createAccountMiddleware()
+    const next = jest.fn()
+    const ctx = createILPContext({
+      state: {
+        incomingAccount,
+        streamDestination: outgoingAccount.id
+      },
+      services: rafikiServices,
+      request: {
+        prepare: new ZeroCopyIlpPrepare(
+          IlpPrepareFactory.build({ destination: 'test.123' })
+        ),
+        rawPrepare: Buffer.alloc(0) // ignored
+      }
+    })
+    await expect(middleware(ctx, next)).rejects.toThrow(
+      'destination account is in an incorrect state'
+    )
+  })
+
   test('return an error when the destination account unknown', async () => {
     const middleware = createAccountMiddleware()
     const next = jest.fn()

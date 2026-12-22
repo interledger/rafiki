@@ -63,7 +63,8 @@ export function createAccountMiddleware(): ILPMiddleware {
             ctx.request.prepare.amount !== '0' &&
             [
               IncomingPaymentState.Completed,
-              IncomingPaymentState.Expired
+              IncomingPaymentState.Expired,
+              IncomingPaymentState.Cancelled
             ].includes(incomingPayment.state)
           ) {
             const errorMessage = 'destination account is in an incorrect state'
